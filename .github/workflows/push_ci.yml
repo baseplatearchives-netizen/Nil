@@ -1,16 +1,29 @@
-name: Build CI
+name: Build VorKi APK
 
 on:
   push:
     branches:
       - '**'
   workflow_dispatch:
+    inputs:
+      arch:
+        description: Android ABI to build (use arm64 for most modern Android phones)
+        required: true
+        type: choice
+        default: arm64
+        options:
+          - arm64
+          - all
+          - arm
+          - x86
+          - x86_64
 
 jobs:
   Build:
     uses: ./.github/workflows/build.yml
     with:
       variant: Debug
+      arch: ${{ inputs.arch || 'all' }}
     secrets:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
