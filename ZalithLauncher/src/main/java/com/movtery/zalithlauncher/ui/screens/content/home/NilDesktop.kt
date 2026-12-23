@@ -49,7 +49,7 @@ fun NilDesktop(
     onInstances: () -> Unit,
     onAccounts: () -> Unit,
     onSettings: () -> Unit,
-    onDownloads: () -> Unit,
+    onMods: () -> Unit,
 ) {
     var startOpen by remember { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
@@ -74,9 +74,9 @@ fun NilDesktop(
                 onClick = onInstances
             )
             DesktopShortcut(
-                icon = R.drawable.ic_download_2_filled,
-                label = "Downloads",
-                onClick = onDownloads
+                icon = R.drawable.ic_folder_zip_filled,
+                label = "Mods",
+                onClick = onMods
             )
             DesktopShortcut(
                 icon = R.drawable.ic_settings_filled,
@@ -130,7 +130,7 @@ fun NilDesktop(
                     StartMenuItem(R.drawable.ic_play_arrow_filled, "Play Minecraft", onPlay)
                     StartMenuItem(R.drawable.ic_folder_filled, "Instances", onInstances)
                     StartMenuItem(R.drawable.ic_home_filled, "Accounts", onAccounts)
-                    StartMenuItem(R.drawable.ic_download_2_filled, "Downloads", onDownloads)
+                    StartMenuItem(R.drawable.ic_folder_zip_filled, "Mods", onMods)
                     StartMenuItem(R.drawable.ic_settings_filled, "Settings & personalization", onSettings)
                 }
             }
