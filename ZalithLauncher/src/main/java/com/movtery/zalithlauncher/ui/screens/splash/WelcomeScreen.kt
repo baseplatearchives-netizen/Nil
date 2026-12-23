@@ -273,7 +273,7 @@ private fun WelcomeTerminal(
         welcomeText = ""
         welcomeFinished = false
         delay(700.milliseconds)
-        "WEL".forEach { character ->
+        "NIL".forEach { character ->
             welcomeText += character
             delay(85.milliseconds)
         }
@@ -281,7 +281,7 @@ private fun WelcomeTerminal(
         // 中途小小休息
         delay(420.milliseconds)
 
-        "COME!".forEach { character ->
+        "".forEach { character ->
             welcomeText += character
             delay(85.milliseconds)
         }
@@ -613,7 +613,7 @@ private fun ProductBanner(
     ) {
         Image(
             modifier = Modifier.size(if (compact) 36.dp else 52.dp),
-            painter = painterResource(R.drawable.img_launcher),
+            painter = painterResource(R.drawable.ic_launcher_foreground),
             contentDescription = null
         )
 
