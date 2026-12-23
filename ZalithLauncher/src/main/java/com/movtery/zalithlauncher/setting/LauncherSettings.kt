@@ -30,7 +30,7 @@ import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 
 object LauncherSettings : SettingsRegistry() {
     /**
-     * VorKi default: purple custom theme. Dynamic colors remain selectable on supported Android versions.
+     * Nil Launcher default: purple custom theme. Dynamic colors remain selectable on supported Android versions.
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
@@ -38,7 +38,7 @@ object LauncherSettings : SettingsRegistry() {
     )
 
     /**
-     * VorKi default custom theme color
+     * Nil Launcher default custom theme color
      */
     val launcherCustomColor = intSetting("launcherCustomColor", Color(0xFF8B5CF6).toArgb())
 
