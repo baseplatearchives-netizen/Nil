@@ -1,4 +1,4 @@
-name: Build VorKi APK
+name: Build Nil Launcher APK
 
 on:
   workflow_call:
