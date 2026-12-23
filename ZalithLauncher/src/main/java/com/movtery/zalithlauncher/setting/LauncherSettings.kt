@@ -34,7 +34,7 @@ object LauncherSettings : SettingsRegistry() {
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
-        ColorThemeType.DYNAMIC
+        ColorThemeType.CUSTOM
     )
 
     /**
