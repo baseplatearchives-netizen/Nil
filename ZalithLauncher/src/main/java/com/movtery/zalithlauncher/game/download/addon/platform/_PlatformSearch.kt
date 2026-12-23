@@ -107,7 +107,7 @@ suspend fun <E: AbstractPlatformSearcher, T> mirroredPlatformSearcher(
 }
 
 /**
- * 镜像源只能在中国地区使用
+ * CurseForge mirror fallback is available globally; automatic mode tries it before the official endpoint.
  */
 fun mirroredCurseForgeSource(
     // CurseForge's public API can reject unauthenticated clients outside mainland China.
