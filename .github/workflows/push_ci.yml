@@ -25,7 +25,7 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       variant: Debug
-      arch: ${{ inputs.arch || 'all' }}
+      arch: ${{ github.event_name == 'workflow_dispatch' && inputs.arch || 'arm64' }}
     secrets:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
