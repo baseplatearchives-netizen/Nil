@@ -2,11 +2,11 @@
 
 A modern Minecraft: Java Edition launcher for Android.
 
-VorKi Launcher is an unofficial, community-developed modification based on [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2).
+Nil Launcher is an unofficial, community-developed modification based on [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2).
 
-**Unofficial Modified Version.** VorKi is an independent community project and is not an official Zalith Launcher 2 release.
+**Unofficial Modified Version.** Nil is an independent community project and is not an official Zalith Launcher 2 release.
 
-Our goal is to provide a modern, customizable and user-friendly Minecraft Java experience on Android.
+My goal is to provide a modern, customizable and user-friendly Minecraft Java experience on Android.
 
 ✨ Features
 
