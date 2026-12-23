@@ -1,26 +1,33 @@
 /*
- * Nil Launcher
+ * Zalith Launcher 2 / Nil Launcher
+ * Copyright (C) 2025-2026 MovTery and contributors.
  * Copyright (C) 2026 Baseplated and contributors.
  *
- * This file is part of a community-maintained fork of Zalith Launcher 2.
- * It is distributed under the GNU General Public License v3.0 or later.
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
 import android.app.ActivityManager
 import android.app.AppOpsManager
-import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
 import android.os.Process
 import android.os.StatFs
 import android.provider.Settings
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -381,7 +388,7 @@ private fun loadRecentlyUsedApps(context: Context): List<RecentApp> {
     ).orEmpty()
         .filter { it.lastTimeUsed in start..now }
         .groupBy { it.packageName }
-        .mapValues { (_, entries) -> entries.maxByOrNull(UsageStats::getLastTimeUsed) }
+        .mapValues { (_, entries) -> entries.maxByOrNull { stat -> stat.lastTimeUsed } }
         .mapNotNull { (packageName, stat) ->
             stat?.let { packageName to it.lastTimeUsed }
         }
