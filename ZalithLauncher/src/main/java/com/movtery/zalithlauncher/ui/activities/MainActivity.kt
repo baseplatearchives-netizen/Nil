@@ -235,11 +235,9 @@ class MainActivity : BaseAppCompatActivity() {
             }
         }
 
-        //拉取当月赞助者数据
+        // Load the Nil-owned supporter feed without showing an automatic settlement popup.
         lifecycleScope.launch {
-            sponsorsViewModel.loadOnStart(
-                showLastMonth = GuideProgress.isPlayed(GuideKeys.Main) && !isImporting
-            )
+            sponsorsViewModel.loadOnStart(showLastMonth = false)
         }
 
         //错误信息展示
