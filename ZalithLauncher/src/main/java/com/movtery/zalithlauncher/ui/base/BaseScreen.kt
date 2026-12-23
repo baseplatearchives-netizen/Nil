@@ -18,10 +18,18 @@
 
 package com.movtery.zalithlauncher.ui.base
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,8 +37,12 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.clipToBounds
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 import com.movtery.zalithlauncher.utils.animation.SwapClock
@@ -154,6 +166,10 @@ private fun BaseScreen(
     ) {
         content(visible)
 
+        if (visible) {
+            NilSignalOverlay()
+        }
+
         if (!visible) {
             Box(
                 modifier = Modifier
@@ -181,5 +197,47 @@ private fun isTagVisible(key: TitledNavKey, current: TitledNavKey?, useClassEqua
         current == null -> false
         useClassEquality -> key::class == current::class
         else -> key == current
+    }
+}
+
+/**
+ * Lightweight Nil identity layer shared by launcher menus.
+ * The tiny archive/status marks add atmosphere without intercepting touches.
+ */
+@Composable
+private fun NilSignalOverlay() {
+    val colors = MaterialTheme.colorScheme
+    val mono = MaterialTheme.typography.labelSmall.copy(
+        fontFamily = FontFamily.Monospace,
+        fontSize = 8.sp,
+        letterSpacing = 0.8.sp
+    )
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(colors.primary.copy(alpha = 0.22f))
+        )
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 5.dp, end = 9.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "NIL // ARCHIVE NODE",
+                style = mono,
+                color = colors.onSurface.copy(alpha = 0.20f)
+            )
+            Text(
+                text = "SIGNAL UNSTABLE",
+                style = mono,
+                color = colors.tertiary.copy(alpha = 0.36f)
+            )
+        }
     }
 }
