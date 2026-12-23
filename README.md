@@ -1,4 +1,4 @@
-< VorKi Launcher >
+< Nil >
 
 A modern Minecraft: Java Edition launcher for Android.
 
