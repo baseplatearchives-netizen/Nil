@@ -55,6 +55,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,6 +69,7 @@ import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 import rikka.shizuku.Shizuku
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
@@ -398,6 +400,8 @@ private fun NilSystemBridgeCard() {
     var backendLabel by remember { mutableStateOf("Not connected") }
     var dumpPermission by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    var rootSnapshot by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
 
     DisposableEffect(Unit) {
         val permissionListener = Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
@@ -492,8 +496,40 @@ private fun NilSystemBridgeCard() {
                     }
                 ) { Text(if (permissionGranted) "Access ready" else "Grant access") }
             }
+            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    rootSnapshot = "Requesting a read-only hardware snapshot…"
+                    scope.launch {
+                        rootSnapshot = withContext(Dispatchers.IO) {
+                            runCatching {
+                                val process = ProcessBuilder(
+                                    "su", "-c",
+                                    "getprop ro.hardware; getprop ro.board.platform; getprop ro.opengles.version; dumpsys SurfaceFlinger --display-id"
+                                ).redirectErrorStream(true).start()
+                                val output = process.inputStream.bufferedReader().use { it.readText() }.take(2600)
+                                val exitCode = process.waitFor()
+                                if (exitCode == 0 && output.isNotBlank()) {
+                                    output
+                                } else {
+                                    "Root access was not granted or the device denied the diagnostic command."
+                                }
+                            }.getOrElse {
+                                "Root access is unavailable: " + (it.message ?: "su could not be started.")
+                            }
+                        }
+                    }
+                }
+            ) { Text("Run read-only root GPU snapshot") }
+            rootSnapshot?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Text(
-                "ADB mode and root mode have different privileges. Nil only reports the active backend; advanced actions must request permission separately.",
+                "The snapshot only reads hardware properties and SurfaceFlinger display information. It does not change system settings. Shizuku connection status is shown above; ADB and root backends expose different capabilities.",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
