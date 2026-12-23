@@ -20,12 +20,10 @@ package com.movtery.zalithlauncher
 
 import com.movtery.zalithlauncher.path.GLOBAL_CLIENT
 import com.movtery.zalithlauncher.path.URL_PROJECT_INFO
-import com.movtery.zalithlauncher.upgrade.GithubContentApi
 import com.movtery.zalithlauncher.utils.network.NamedTextSource
 import com.movtery.zalithlauncher.utils.network.safeBodyAsJson
 import com.movtery.zalithlauncher.utils.network.safeBodyAsText
 import com.movtery.zalithlauncher.utils.network.withRetry
-import com.movtery.zalithlauncher.utils.string.decodeBase64
 import io.ktor.client.request.*
 
 fun launcherName(): String = "Nil Launcher"
@@ -33,8 +31,7 @@ fun launcherName(): String = "Nil Launcher"
 /** Reads release and community metadata from Nil Launcher's own repository only. */
 fun projectInfoSources(path: String): List<NamedTextSource> = listOf(
     source("nil-github") {
-        val api = GLOBAL_CLIENT.get("$URL_PROJECT_INFO/$path").safeBodyAsJson<GithubContentApi>()
-        decodeBase64(api.content)
+        GLOBAL_CLIENT.get("$URL_PROJECT_INFO/$path").safeBodyAsText()
     }
 )
 
