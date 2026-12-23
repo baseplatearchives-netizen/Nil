@@ -229,7 +229,7 @@
     <!-- First welcome introduction paragraph; %1$s is the launcher name -->
     <string name="welcome_screen_intro_primary">Welcome to %1$s, a community-maintained Minecraft: Java Edition launcher for Android.</string>
     <!-- Second introduction paragraph describing the PojavLauncher core -->
-    <string name="welcome_screen_intro_core">Based on Zalith Launcher 2 and powered by PojavLauncher, Nil helps you install, configure, and manage your Minecraft Java instances.</string>
+    <string name="welcome_screen_intro_core">Nil Launcher helps you install, configure, and manage your Minecraft Java instances on Android, powered by the PojavLauncher core.</string>
     <!-- Heading of the agreement links on the welcome screen -->
     <string name="welcome_screen_agreement_title">User Agreements</string>
     <!-- Checkbox label for explicitly accepting the displayed agreements -->
@@ -3298,16 +3298,15 @@
     <string name="note_weaver_room_size">Room size</string>
     <!-- Parameter slider in the NoteWeaver reverb effect -->
     <string name="note_weaver_damping">Damping</string>
-    <!-- Subtitle shown beneath the VorKi brand on the home screen -->
-    <string name="vorki_brand_subtitle">Your Minecraft Java hub</string>
-    <!-- Notice identifying VorKi as an unofficial modified version -->
-    <string name="vorki_unofficial_notice">Community Fork • Independent Release Channel</string>
-    <!-- About-page description identifying the upstream project -->
-    <string name="vorki_about_description">A community-maintained fork of Zalith Launcher 2 with its own release and update channel.</string>
-<!-- Description in the VorKi launcher settings header -->
-    <string name="vorki_settings_description">Personalize your Minecraft Java experience with Nil Launcher.</string>
-    <!-- Description identifying the original author of the upstream launcher -->
-    <string name="vorki_upstream_author_text">Original author of the upstream Zalith Launcher 2 project. Upstream source and licenses are credited.</string>
+    <!-- Nil Launcher home-screen brand copy -->
+    <string name="nil_brand_subtitle">Your Minecraft Java hub</string>
+    <string name="nil_brand_channel">Independent project • Official Nil release channel</string>
+    <!-- About-page description for the Nil project -->
+    <string name="nil_about_description">A community-maintained Minecraft Java launcher for Android with its own release and update channel.</string>
+    <!-- Description in the Nil Launcher settings header -->
+    <string name="nil_settings_description">Personalize your Minecraft Java experience with Nil Launcher.</string>
+    <!-- Preserve explicit credit to the upstream author and project -->
+    <string name="nil_upstream_author_text">Original author of the upstream Zalith Launcher 2 project. Upstream source and licenses are credited.</string>
     <!-- Nil Launcher project-owned release information -->
     <string name="nil_releases_title">Nil Launcher Releases</string>
     <string name="nil_releases_description">Official Nil Launcher changelogs and APK downloads, published independently from upstream releases.</string>
