@@ -1815,6 +1815,12 @@
     <string name="performance_ram_available">%s available</string>
     <!-- Percentage of device RAM currently used -->
     <string name="performance_ram_used_percent">%d%% used</string>
+    <!-- Title shown when Android reports low available memory -->
+    <string name="performance_low_ram_title">Low available RAM</string>
+    <!-- Advisory shown when available memory is below the launch-prep threshold -->
+    <string name="performance_low_ram_note">Your device reports low available memory right now. Consider closing apps you are not using from this screen before starting Minecraft. Android may still keep some apps cached.</string>
+    <!-- Status shown when the device has at least one gigabyte of free RAM -->
+    <string name="performance_ram_headroom_ok">At least 1 GB of RAM is currently available. Actual game performance still depends on the Java heap, renderer and world.</string>
     <!-- Heading of the Nil Launcher process memory card -->
     <string name="performance_launcher_process">Launcher process</string>
     <!-- Current heap usage for the launcher process -->
