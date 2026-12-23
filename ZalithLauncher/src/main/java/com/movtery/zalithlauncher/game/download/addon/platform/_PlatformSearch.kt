@@ -110,7 +110,9 @@ suspend fun <E: AbstractPlatformSearcher, T> mirroredPlatformSearcher(
  * 镜像源只能在中国地区使用
  */
 fun mirroredCurseForgeSource(
-    enabledMirror: Boolean = isChinaMainland()
+    // CurseForge's public API can reject unauthenticated clients outside mainland China.
+    // Try the compatible MCIM endpoint globally in automatic mode, then fall back to official.
+    enabledMirror: Boolean = true
 ): List<CurseForgeSearcher> {
     val source = resolveMirrorPriority(LauncherSettings.addonPlatformSource.getValue(), mainland = enabledMirror)
     val mirrorSource = mirrorCurseForgeSearcher.takeIf { enabledMirror }
