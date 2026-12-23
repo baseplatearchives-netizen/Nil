@@ -413,9 +413,6 @@ buildKeys {
 }
 
 dependencies {
-    // Optional privileged diagnostics through Shizuku / Sui (ADB or root backend).
-    implementation("dev.rikka.shizuku:api:13.1.5")
-    implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)
