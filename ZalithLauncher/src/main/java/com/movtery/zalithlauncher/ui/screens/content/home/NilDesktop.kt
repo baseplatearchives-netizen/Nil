@@ -468,7 +468,7 @@ private fun DesktopPlayerWidget(modifier: Modifier = Modifier, onAccounts: () ->
         }
         Text(account?.username ?: "No Minecraft account", color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1)
         Text(
-            account?.let(::getAccountTypeName) ?: "Add an account",
+            if (account == null) "Add an account" else "Minecraft account",
             color = Color.White.copy(alpha = .68f),
             style = MaterialTheme.typography.labelSmall
         )
@@ -547,7 +547,7 @@ private fun NilDesktopWindow(
             Spacer(Modifier.width(9.dp))
             Text(title, modifier = Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Medium)
             WindowControl("—", onMinimize)
-            WindowControl(if (maximized) "❐" else "□") { maximized = !maximized }
+            WindowControl(if (maximized) "❐" else "□", onClick = { maximized = !maximized })
             WindowControl("×", onClose, close = true)
         }
 
@@ -644,7 +644,7 @@ private fun AccountsWindowContent(onAccounts: () -> Unit) {
             }
             Column {
                 Text(account?.username ?: "No account connected", color = Color.White, style = MaterialTheme.typography.bodyMedium)
-                Text(account?.let(::getAccountTypeName) ?: "Sign in to play", color = Color.White.copy(alpha = .65f), style = MaterialTheme.typography.labelSmall)
+                Text(if (account == null) "Sign in to play" else "Minecraft account", color = Color.White.copy(alpha = .65f), style = MaterialTheme.typography.labelSmall)
             }
         }
         Button(onClick = onAccounts, modifier = Modifier.fillMaxWidth()) { Text("Manage accounts") }
