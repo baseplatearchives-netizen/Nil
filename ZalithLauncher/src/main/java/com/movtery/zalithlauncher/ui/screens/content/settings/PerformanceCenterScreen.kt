@@ -24,6 +24,7 @@ import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Process
 import android.os.StatFs
@@ -49,6 +50,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +67,7 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
+import rikka.shizuku.Shizuku
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
@@ -261,6 +265,8 @@ fun PerformanceCenterScreen(
                 }
             }
 
+            NilSystemBridgeCard()
+
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.extraLarge,
@@ -382,6 +388,121 @@ fun PerformanceCenterScreen(
         }
     }
 }
+
+
+@Composable
+private fun NilSystemBridgeCard() {
+    val context = LocalContext.current
+    var refresh by remember { mutableStateOf(0) }
+    var binderReady by remember { mutableStateOf(false) }
+    var permissionGranted by remember { mutableStateOf(false) }
+    var backendLabel by remember { mutableStateOf("Not connected") }
+    var dumpPermission by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+
+    DisposableEffect(Unit) {
+        val permissionListener = Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
+            if (requestCode == NIL_SHIZUKU_REQUEST_CODE) {
+                message = if (grantResult == PackageManager.PERMISSION_GRANTED) {
+                    "Shizuku access granted."
+                } else {
+                    "Shizuku access was not granted."
+                }
+                refresh++
+            }
+        }
+        val binderListener = Shizuku.OnBinderReceivedListener { refresh++ }
+        val deadListener = Shizuku.OnBinderDeadListener { refresh++ }
+        Shizuku.addRequestPermissionResultListener(permissionListener)
+        Shizuku.addBinderReceivedListener(binderListener)
+        Shizuku.addBinderDeadListener(deadListener)
+        onDispose {
+            Shizuku.removeRequestPermissionResultListener(permissionListener)
+            Shizuku.removeBinderReceivedListener(binderListener)
+            Shizuku.removeBinderDeadListener(deadListener)
+        }
+    }
+
+    LaunchedEffect(refresh) {
+        binderReady = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
+        permissionGranted = binderReady && runCatching {
+            Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
+        }.getOrDefault(false)
+        backendLabel = if (!binderReady) {
+            "Shizuku server not running"
+        } else if (!permissionGranted) {
+            "Connected · permission needed"
+        } else {
+            when (runCatching { Shizuku.getUid() }.getOrDefault(-1)) {
+                0 -> "Root backend"
+                2000 -> "ADB / wireless debugging backend"
+                else -> "Shizuku backend"
+            }
+        }
+        dumpPermission = permissionGranted && runCatching {
+            Shizuku.checkRemotePermission("android.permission.DUMP") == PackageManager.PERMISSION_GRANTED
+        }.getOrDefault(false)
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text("NIL SYSTEM BRIDGE", style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Optional advanced access", style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold)
+            Text(
+                "Connect Shizuku or Sui to let Nil request explicitly approved system-level diagnostics. Nothing is changed silently.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text("Status: $backendLabel", style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium)
+            Text(
+                "Read-only system inspection (DUMP): " + if (dumpPermission) "available" else "not available",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            message?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        val launch = context.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
+                        if (launch != null) {
+                            context.startActivity(launch)
+                        } else {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/download/")))
+                        }
+                    }
+                ) { Text("Open Shizuku") }
+                Button(
+                    modifier = Modifier.weight(1f),
+                    enabled = binderReady && !permissionGranted,
+                    onClick = {
+                        runCatching { Shizuku.requestPermission(NIL_SHIZUKU_REQUEST_CODE) }
+                            .onFailure { message = it.message ?: "Unable to request Shizuku permission." }
+                    }
+                ) { Text(if (permissionGranted) "Access ready" else "Grant access") }
+            }
+            Text(
+                "ADB mode and root mode have different privileges. Nil only reports the active backend; advanced actions must request permission separately.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+private const val NIL_SHIZUKU_REQUEST_CODE = 7419
 
 private fun readDeviceMemory(context: Context): DeviceMemory {
     val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
