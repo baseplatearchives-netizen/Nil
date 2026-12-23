@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Button
@@ -264,8 +265,7 @@ fun NilDesktop(
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                     verticalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
-                    items(visibleApps.size, key = { visibleApps[it].app.name }) { index ->
-                        val info = visibleApps[index]
+                    items(visibleApps, key = { it.app.name }) { info ->
                         StartPinnedApp(info = info) { openApp(info.app) }
                     }
                 }
@@ -402,8 +402,8 @@ private fun TaskbarButton(
 ) {
     Column(
         modifier = Modifier
-            .width(43.dp)
-            .height(52.dp)
+            .width(36.dp)
+            .height(50.dp)
             .clip(RoundedCornerShape(9.dp))
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -503,6 +503,7 @@ private fun NilDesktopWindow(
             .widthIn(min = 270.dp, max = 530.dp)
             .fillMaxWidth(.82f)
             .heightIn(min = 230.dp, max = if (app == NilDesktopApp.BROWSER) 500.dp else 390.dp)
+            .padding(start = 82.dp, top = 54.dp, end = 8.dp, bottom = 70.dp)
             .offset { IntOffset(dragX.roundToInt(), dragY.roundToInt()) }
             .offset(x = (stackIndex * 10).dp, y = (stackIndex * 8).dp)
     }
