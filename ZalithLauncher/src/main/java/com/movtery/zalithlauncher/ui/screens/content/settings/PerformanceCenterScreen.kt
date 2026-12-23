@@ -100,8 +100,9 @@ fun PerformanceCenterScreen(
         Triple(NormalNavKey.Settings.Performance, settingsScreenKey, false)
     ) { isVisible ->
         val context = LocalContext.current
-        var memory by remember { mutableStateOf(readDeviceMemory(context)) }
-        var usageAccess by remember { mutableStateOf(hasUsageAccess(context)) }
+        // Collect system information off the UI thread; do not block the first frame of this screen.
+        var memory by remember { mutableStateOf(DeviceMemory(0L, 0L, 0L, 0L, 0L)) }
+        var usageAccess by remember { mutableStateOf(false) }
         var recentApps by remember { mutableStateOf(emptyList<RecentApp>()) }
         var refreshNonce by remember { mutableStateOf(0) }
         var heapApplied by remember { mutableStateOf(false) }
@@ -116,8 +117,11 @@ fun PerformanceCenterScreen(
 
         LaunchedEffect(isVisible, refreshNonce) {
             if (isVisible) {
-                memory = withContext(Dispatchers.IO) { readDeviceMemory(context) }
-                usageAccess = hasUsageAccess(context)
+                val snapshot = withContext(Dispatchers.IO) {
+                    readDeviceMemory(context) to hasUsageAccess(context)
+                }
+                memory = snapshot.first
+                usageAccess = snapshot.second
                 recentApps = if (usageAccess) {
                     withContext(Dispatchers.IO) { loadRecentlyUsedApps(context) }
                 } else {
@@ -253,7 +257,7 @@ fun PerformanceCenterScreen(
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     Text(
-                        "Current Minecraft heap cap: ${GameSettings.ramAllocation.state ?: "Automatic"} MB. Keep memory free for Android and native renderer allocations; never assign all device RAM to Java.",
+                        "Current Minecraft heap cap: ${GameSettings.ramAllocation.state?.let { "$it MB" } ?: "Automatic"}. Keep memory free for Android and native renderer allocations; never assign all device RAM to Java.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.82f)
                     )
