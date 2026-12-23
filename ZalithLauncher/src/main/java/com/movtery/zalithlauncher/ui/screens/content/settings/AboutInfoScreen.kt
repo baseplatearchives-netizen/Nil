@@ -128,11 +128,11 @@ fun AboutInfoScreen(
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.86f)
                             )
                             Text(
-                                text = stringResource(R.string.vorki_unofficial_notice),
+                                text = stringResource(R.string.nil_brand_channel),
                                 style = MaterialTheme.typography.labelLarge
                             )
                             Text(
-                                text = stringResource(R.string.vorki_about_description),
+                                text = stringResource(R.string.nil_about_description),
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -168,7 +168,7 @@ fun AboutInfoScreen(
                         LinkIconItem(
                             icon = painterResource(R.drawable.img_avatar_movtery),
                             title = stringResource(R.string.about_launcher_author_movtery_title),
-                            text = stringResource(R.string.vorki_upstream_author_text),
+                            text = stringResource(R.string.nil_upstream_author_text),
                             openLink = { openLink(URL_UPSTREAM_PROJECT) }
                         )
                     }
