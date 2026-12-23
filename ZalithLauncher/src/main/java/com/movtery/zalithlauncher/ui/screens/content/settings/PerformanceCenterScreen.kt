@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.ui.base.BaseScreen
@@ -116,13 +117,13 @@ fun PerformanceCenterScreen(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "NIL PERFORMANCE CENTER",
+                    text = stringResource(com.movtery.zalithlauncher.R.string.performance_center_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "A practical overview of device memory, launcher usage and apps you've used recently.",
+                    text = stringResource(com.movtery.zalithlauncher.R.string.performance_center_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -140,13 +141,13 @@ fun PerformanceCenterScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "Device RAM",
+                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_device_ram),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                     Text(
-                        text = "${formatBytes(memory.usedBytes)} used of ${formatBytes(memory.totalBytes)}",
+                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_ram_used, formatBytes(memory.usedBytes), formatBytes(memory.totalBytes)),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -161,12 +162,12 @@ fun PerformanceCenterScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "${formatBytes(memory.availableBytes)} available",
+                            text = stringResource(com.movtery.zalithlauncher.R.string.performance_ram_available, formatBytes(memory.availableBytes)),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = "${(memory.usedRatio * 100).toInt()}% used",
+                            text = stringResource(com.movtery.zalithlauncher.R.string.performance_ram_used_percent, (memory.usedRatio * 100).toInt()),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -185,18 +186,18 @@ fun PerformanceCenterScreen(
                     modifier = Modifier.padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Launcher process", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(com.movtery.zalithlauncher.R.string.performance_launcher_process), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "${formatBytes(memory.launcherHeapUsed)} used / ${formatBytes(memory.launcherHeapMax)} Java heap",
+                        stringResource(com.movtery.zalithlauncher.R.string.performance_launcher_heap, formatBytes(memory.launcherHeapUsed), formatBytes(memory.launcherHeapMax)),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        "This value belongs to Nil Launcher itself. Minecraft runs in a separate process, so this is not the game's RAM usage.",
+                        stringResource(com.movtery.zalithlauncher.R.string.performance_launcher_heap_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "Internal storage available: ${formatBytes(memory.storageAvailable)}",
+                        stringResource(com.movtery.zalithlauncher.R.string.performance_storage_available, formatBytes(memory.storageAvailable)),
                         style = MaterialTheme.typography.labelLarge
                     )
                 }
@@ -210,13 +211,13 @@ fun PerformanceCenterScreen(
                     modifier = Modifier.weight(1f),
                     onClick = { refreshNonce++ }
                 ) {
-                    Text("Refresh")
+                    Text(stringResource(com.movtery.zalithlauncher.R.string.performance_refresh))
                 }
                 Button(
                     modifier = Modifier.weight(1f),
                     onClick = { openUsageAccessSettings(context) }
                 ) {
-                    Text(if (usageAccess) "Usage access" else "Enable app list")
+                    Text(if (usageAccess) stringResource(com.movtery.zalithlauncher.R.string.performance_usage_access) else stringResource(com.movtery.zalithlauncher.R.string.performance_enable_app_list))
                 }
             }
 
@@ -232,15 +233,15 @@ fun PerformanceCenterScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "Recently used apps",
+                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_recent_apps),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         text = if (usageAccess) {
-                            "These apps were used recently. This is an activity list, not a live list of background processes or per-app RAM consumption."
+                            stringResource(com.movtery.zalithlauncher.R.string.performance_recent_apps_note)
                         } else {
-                            "Allow Usage access to show apps you've opened recently. Nil only uses this permission to read usage timestamps for this screen."
+                            stringResource(com.movtery.zalithlauncher.R.string.performance_usage_access_needed)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -251,11 +252,11 @@ fun PerformanceCenterScreen(
                             modifier = Modifier.fillMaxWidth(),
                             onClick = { openUsageAccessSettings(context) }
                         ) {
-                            Text("Open Usage Access settings")
+                            Text(stringResource(com.movtery.zalithlauncher.R.string.performance_open_usage_settings))
                         }
                     } else if (recentApps.isEmpty()) {
                         Text(
-                            text = "No recent app activity was returned by Android. Tap Refresh after using a few apps.",
+                            text = stringResource(com.movtery.zalithlauncher.R.string.performance_no_recent_apps),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     } else {
@@ -293,7 +294,7 @@ fun PerformanceCenterScreen(
                                         maxLines = 1
                                     )
                                     Text(
-                                        text = "Last used: ${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(app.lastUsed))}",
+                                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_last_used, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(app.lastUsed))),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -301,7 +302,7 @@ fun PerformanceCenterScreen(
                                 OutlinedButton(
                                     onClick = { openAppSystemControls(context, app.packageName) }
                                 ) {
-                                    Text("Manage")
+                                    Text(stringResource(com.movtery.zalithlauncher.R.string.performance_manage_app))
                                 }
                             }
                         }
@@ -321,17 +322,17 @@ fun PerformanceCenterScreen(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "About stopping background apps",
+                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_force_stop_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Android 14 and newer prevents ordinary third-party apps from force-stopping other apps directly. Use Manage to open Android's own App info page, then choose Force stop when Android makes it available. Some system apps cannot be stopped.",
+                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_force_stop_android14),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "Android manages cached apps automatically. Force-stopping apps repeatedly can make the phone work harder when they need to start again.",
+                        text = stringResource(com.movtery.zalithlauncher.R.string.performance_force_stop_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
