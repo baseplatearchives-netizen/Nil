@@ -1799,6 +1799,7 @@
     <string name="settings_tab_launcher">Launcher</string>
     <!-- Name of the Java management category on the settings screen and the title of its page -->
     <string name="settings_tab_java_manage">Java</string>
+    <string name="settings_tab_performance">Performance</string>
     <!-- Title of the control layout management page in the launcher settings -->
     <string name="settings_tab_control_manage">Controls</string>
     <!-- Name of the About category on the settings screen and the title of its page -->
