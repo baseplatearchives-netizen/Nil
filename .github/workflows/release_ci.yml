@@ -138,7 +138,7 @@ jobs:
           )"
 
           mkdir -p nil-info/v2
-          printf '%s\\n' "$manifest" > nil-info/v2/latest_version_md.json
+          printf '%s\n' "$manifest" > nil-info/v2/latest_version_md.json
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
