@@ -25,7 +25,7 @@ Features and interface are subject to change.
 
 🧬 Credits
 
-VorKi Launcher is based on Zalith Launcher 2.
+Nil Launcher is based on Zalith Launcher 2.
 
 Original project:
 https://github.com/ZalithLauncher/ZalithLauncher2
@@ -40,10 +40,10 @@ See the original repository for license information.
 
 ⚠️ Disclaimer
 
-VorKi Launcher is an unofficial project and is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft.
+Nil Launcher is an unofficial project and is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft.
 
 Minecraft is a trademark of Mojang Studios.
 
 ---
 
-VorKi Launcher — Your Minecraft, Your Way. 💜
+Nil Launcher <<Ø>>
