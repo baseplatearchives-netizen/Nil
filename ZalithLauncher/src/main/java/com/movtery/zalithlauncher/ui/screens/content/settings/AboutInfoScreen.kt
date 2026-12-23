@@ -123,6 +123,11 @@ fun AboutInfoScreen(
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text(
+                                text = stringResource(R.string.nil_creator_credit),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.86f)
+                            )
+                            Text(
                                 text = stringResource(R.string.vorki_unofficial_notice),
                                 style = MaterialTheme.typography.labelLarge
                             )
