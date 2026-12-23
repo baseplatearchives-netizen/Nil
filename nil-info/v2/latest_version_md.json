@@ -1,0 +1,16 @@
+{
+  "code": 200052,
+  "version": "2.9.2",
+  "created_at": "2026-12-23T00:00:00Z",
+  "files": [],
+  "default_body": {
+    "language": "en",
+    "markdown": "This is Nil Launcher's official release feed. The first Nil Launcher APKs and release notes will be published here when a Nil release is created."
+  },
+  "bodies": [
+    {
+      "language": "en",
+      "markdown": "This is Nil Launcher's official release feed. The first Nil Launcher APKs and release notes will be published here when a Nil release is created."
+    }
+  ]
+}

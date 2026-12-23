@@ -82,7 +82,7 @@ fun UpgradeDialog(
     ) {
         BoxWithConstraints(
             modifier = Modifier
-                .fillMaxWidth(0.65f)
+                .fillMaxWidth(0.88f)
                 .heightIn(max = rememberDialogMaxHeight())
                 .fillMaxHeight(),
             contentAlignment = Alignment.Center
@@ -103,24 +103,52 @@ fun UpgradeDialog(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
+                    Column(
                         modifier = Modifier
+                            .fillMaxWidth()
                             .padding(horizontal = 16.dp)
                             .padding(top = 16.dp),
-                        text = stringResource(R.string.upgrade_new)
-                    )
-
-                    //版本号
-                    val versionStr = stringResource(R.string.upgrade_version_change, data.version)
-                    //更新时间
-                    val dateStr = stringResource(
-                        R.string.upgrade_version_create_at,
-                        formatDate(
-                            input = data.createdAt,
-                            pattern = stringResource(R.string.date_format)
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.nil_update_channel),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
                         )
-                    )
-                    val markdownBody = "$versionStr  \n$dateStr  \n\n${body.markdown}"
+                        Text(
+                            text = stringResource(R.string.upgrade_new),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+
+                        val dateStr = stringResource(
+                            R.string.upgrade_version_create_at,
+                            formatDate(
+                                input = data.createdAt,
+                                pattern = stringResource(R.string.date_format)
+                            )
+                        )
+
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            shape = MaterialTheme.shapes.large
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = data.version,
+                                    style = MaterialTheme.typography.headlineSmall
+                                )
+                                Text(
+                                    text = dateStr,
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        }
+                    }
 
                     CompositionLocalProvider(
                         LocalUriHandler provides object : UriHandler {
@@ -135,7 +163,7 @@ fun UpgradeDialog(
                                 .weight(1f, fill = false)
                                 .padding(horizontal = 20.dp)
                                 .verticalScrollWithBar(rememberScrollState()),
-                            content = markdownBody,
+                            content = body.markdown,
                             richTextStyle = defaultRichTextStyle(),
                         )
                     }

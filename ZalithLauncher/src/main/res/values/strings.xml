@@ -2655,15 +2655,15 @@
     <!-- Button in the unsaved-changes dialog to exit anyway; also a menu item to exit the editor directly -->
     <string name="control_editor_exit_confirm">Exit Directly</string>
     <!-- Section title on the About page describing the launcher itself -->
-    <string name="about_launcher_title">About Launcher</string>
+    <string name="about_launcher_title">About Nil Launcher</string>
     <!-- Line under the launcher name on the About page; %s is the version number -->
-    <string name="about_launcher_version">Launcher Version: %s</string>
+    <string name="about_launcher_version">Nil Launcher version: %s</string>
     <!-- Name of the launcher author shown as an item title on the About page -->
     <string name="about_launcher_author_movtery_title">MovTery</string>
     <!-- Description under the author name on the About page; %s is the launcher name -->
     <string name="about_launcher_author_movtery_text">Author of %s</string>
     <!-- Button on the About page opening the project website -->
-    <string name="about_launcher_project_link">Project Link</string>
+    <string name="about_launcher_project_link">Project Repository</string>
     <!-- Button on the About page opening the sponsorship page; also the title of the sponsorship dialog -->
     <string name="about_sponsor">Sponsorship Support</string>
     <!-- Item title on the About page opening the monthly sponsors dialog -->
@@ -2701,7 +2701,7 @@
     <!-- Title of the GitHub community item in the acknowledgements list -->
     <string name="about_acknowledgements_github_community">GitHub Community</string>
     <!-- Description of the GitHub community item in the acknowledgements -->
-    <string name="about_acknowledgements_github_community_text">All issue reporters and contributors from the GitHub community</string>
+    <string name="about_acknowledgements_github_community_text">Issue reporters and contributors to the Nil Launcher project</string>
     <!-- Title of the Weblate community item in the acknowledgements list -->
     <string name="about_acknowledgements_weblate_community">Weblate Community</string>
     <!-- Description of the Weblate community item, crediting all translators -->
@@ -2711,9 +2711,9 @@
     <!-- Section title on the About page listing third-party libraries -->
     <string name="about_library_title">Third-Party Libraries</string>
     <!-- Button on the About page that starts checking for launcher updates -->
-    <string name="upgrade_title">Check for Updates</string>
+    <string name="upgrade_title">Check Nil Updates</string>
     <!-- Heading of the dialog shown when a newer launcher version is available -->
-    <string name="upgrade_new">New Version Found</string>
+    <string name="upgrade_new">A new Nil Launcher update is available</string>
     <!-- Button in the update dialog opening the list of downloadable APK files -->
     <string name="upgrade_more">View</string>
     <!-- Title of the dialog listing the APK files available for download -->
@@ -2729,7 +2729,7 @@
     <!-- Toast shown when checking for launcher updates fails -->
     <string name="upgrade_get_remote_failed">Failed to check for updates. Please try again later.</string>
     <!-- Toast shown when the launcher is already up to date -->
-    <string name="upgrade_is_latest">You are already on the latest version</string>
+    <string name="upgrade_is_latest">You are using the latest Nil Launcher release</string>
     <!-- Button in the update dialog that opens the cloud drive download links; also used when downloading plugins -->
     <string name="upgrade_cloud_drive">Cloud Drive</string>
     <!-- Minecraft Wiki page for a release version in the game download list; %s is the version ID -->
@@ -3245,11 +3245,15 @@
     <!-- Subtitle shown beneath the VorKi brand on the home screen -->
     <string name="vorki_brand_subtitle">Your Minecraft Java hub</string>
     <!-- Notice identifying VorKi as an unofficial modified version -->
-    <string name="vorki_unofficial_notice">Unofficial Modified Version</string>
+    <string name="vorki_unofficial_notice">Community Fork • Independent Release Channel</string>
     <!-- About-page description identifying the upstream project -->
-    <string name="vorki_about_description">A community-made launcher based on Zalith Launcher 2.</string>
+    <string name="vorki_about_description">A community-maintained fork of Zalith Launcher 2 with its own release and update channel.</string>
 <!-- Description in the VorKi launcher settings header -->
-    <string name="vorki_settings_description">Personalize your Minecraft Java experience.</string>
+    <string name="vorki_settings_description">Personalize your Minecraft Java experience with Nil Launcher.</string>
     <!-- Description identifying the original author of the upstream launcher -->
-    <string name="vorki_upstream_author_text">Original author of the upstream Zalith Launcher 2 project</string>
+    <string name="vorki_upstream_author_text">Original author of the upstream Zalith Launcher 2 project. Upstream source and licenses are credited.</string>
+    <!-- Nil Launcher project-owned release information -->
+    <string name="nil_releases_title">Nil Launcher Releases</string>
+    <string name="nil_releases_description">Official Nil Launcher changelogs and APK downloads, published independently from upstream releases.</string>
+    <string name="nil_update_channel">NIL LAUNCHER • OFFICIAL RELEASE CHANNEL</string>
 </resources>

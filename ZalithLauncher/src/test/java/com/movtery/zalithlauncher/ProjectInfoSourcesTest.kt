@@ -24,18 +24,10 @@ import org.junit.Test
 class ProjectInfoSourcesTest {
 
     @Test
-    fun mainlandTriesMirrorsBeforeGithub() {
+    fun projectMetadataUsesOnlyTheNilLauncherRepository() {
         assertEquals(
-            listOf("miawa", "gitee", "github"),
-            projectInfoSources("monthly_sponsors.json", mainland = true).map { it.name }
-        )
-    }
-
-    @Test
-    fun otherRegionsTryGithubBeforeMirrors() {
-        assertEquals(
-            listOf("github", "gitee", "miawa"),
-            projectInfoSources("monthly_sponsors.json", mainland = false).map { it.name }
+            listOf("nil-github"),
+            projectInfoSources("monthly_sponsors.json").map { it.name }
         )
     }
 }
