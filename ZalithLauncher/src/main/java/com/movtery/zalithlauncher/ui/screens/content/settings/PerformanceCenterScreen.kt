@@ -23,6 +23,8 @@ import android.app.ActivityManager
 import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Process
@@ -102,6 +104,15 @@ fun PerformanceCenterScreen(
         var usageAccess by remember { mutableStateOf(hasUsageAccess(context)) }
         var recentApps by remember { mutableStateOf(emptyList<RecentApp>()) }
         var refreshNonce by remember { mutableStateOf(0) }
+        var heapCopied by remember { mutableStateOf(false) }
+        val totalRamMb = (memory.totalBytes / (1024L * 1024L)).toInt()
+        val availableRamMb = (memory.availableBytes / (1024L * 1024L)).toInt()
+        // Keep at least ~768 MB outside the Java heap for Android, native renderer allocations and the OS.
+        val recommendedHeapMb = if (availableRamMb >= 1280) {
+            minOf((totalRamMb * 0.38).toInt(), availableRamMb - 768).coerceIn(512, 2048)
+        } else {
+            null
+        }
 
         LaunchedEffect(isVisible, refreshNonce) {
             if (isVisible) {
@@ -213,6 +224,53 @@ fun PerformanceCenterScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        "SESSION RAM PLANNER",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Text(
+                        if (recommendedHeapMb != null) {
+                            "Suggested Java maximum heap: $recommendedHeapMb MB"
+                        } else {
+                            "Low available memory right now. Refresh after closing unused apps before choosing a heap size."
+                        },
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Text(
+                        "This is a live estimate, not a forced setting. Keep memory free for Android and the renderer's native allocations; do not give Minecraft all device RAM.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.82f)
+                    )
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = recommendedHeapMb != null,
+                        onClick = {
+                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            clipboard.setPrimaryClip(
+                                ClipData.newPlainText("Nil recommended Java heap", "-Xmx${recommendedHeapMb}M")
+                            )
+                            heapCopied = true
+                        }
+                    ) {
+                        Text(if (heapCopied) "Copied -Xmx option" else "Copy recommended -Xmx")
+                    }
+                }
             }
 
             Card(
