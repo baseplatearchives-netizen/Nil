@@ -225,11 +225,11 @@
     <!-- Error message for HTTP 504 responses; %s is the status code -->
     <string name="error_gateway_timeout">(%s) The server did not receive a timely response</string>
     <!-- Subtitle shown below the animated welcome title -->
-    <string name="welcome_screen_subtitle">Come and experience something new.</string>
+    <string name="welcome_screen_subtitle">Your next Minecraft world starts here.</string>
     <!-- First welcome introduction paragraph; %1$s is the launcher name -->
-    <string name="welcome_screen_intro_primary">Welcome to %1$s, a third-party Minecraft: Java Edition launcher designed for Android devices.</string>
+    <string name="welcome_screen_intro_primary">Welcome to %1$s, a community-maintained Minecraft: Java Edition launcher for Android.</string>
     <!-- Second introduction paragraph describing the PojavLauncher core -->
-    <string name="welcome_screen_intro_core">Powered by PojavLauncher, it provides a modern game launch and management experience.</string>
+    <string name="welcome_screen_intro_core">Based on Zalith Launcher 2 and powered by PojavLauncher, Nil helps you install, configure, and manage your Minecraft Java instances.</string>
     <!-- Heading of the agreement links on the welcome screen -->
     <string name="welcome_screen_agreement_title">User Agreements</string>
     <!-- Checkbox label for explicitly accepting the displayed agreements -->
