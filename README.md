@@ -17,6 +17,12 @@ Our goal is to provide a modern, customizable and user-friendly Minecraft Java e
 -  Performance Settings — Customize memory allocation and JVM settings.
 -  Minecraft Java — Play Minecraft Java Edition on Android.
 
+📦 Android Builds
+
+- Debug builds can be started from GitHub Actions using the **Build Nil Launcher APK** workflow.
+- Choose `arm64` for most modern Android phones; other Android ABIs remain available.
+- Published Nil releases upload APKs and update the launcher's built-in release checker.
+
 🛠️ Project Status
 
 Currently in development.
