@@ -20,6 +20,11 @@ on:
           - x86
           - x86_64
 
+# Keep only the newest build for this branch so stale commits do not queue up.
+concurrency:
+  group: nil-launcher-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   Build:
     uses: ./.github/workflows/build.yml
