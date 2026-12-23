@@ -186,6 +186,35 @@ fun NilDesktop(
             onAccounts = { openApp(NilDesktopApp.ACCOUNTS) }
         )
 
+        // Fictional archive telemetry: atmospheric UI only, never a real device/security report.
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 12.dp, end = 12.dp)
+                .widthIn(max = 164.dp)
+                .background(Color(0xB8141825), RoundedCornerShape(10.dp))
+                .border(1.dp, Color(0x557F6BBD), RoundedCornerShape(10.dp))
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                "RECOVERED SIGNAL / 07",
+                color = Color(0xFFB7A5FF),
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                "ARCHIVE STATUS: PARTIAL",
+                color = Color.White.copy(alpha = .82f),
+                style = MaterialTheme.typography.labelSmall
+            )
+            Text(
+                "LAST ENTRY: [UNREADABLE]",
+                color = Color(0xFFB7B9C7),
+                style = MaterialTheme.typography.labelSmall
+            )
+        }
+
         // All open windows remain composed together; focusing only changes z-order.
         openWindows.forEachIndexed { index, app ->
             key(app) {
