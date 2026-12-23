@@ -169,7 +169,7 @@ fun LauncherSettingsScreen(
                             style = MaterialTheme.typography.titleMedium
                         )
                         Text(
-                            text = stringResource(R.string.vorki_settings_description),
+                            text = stringResource(R.string.nil_settings_description),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
