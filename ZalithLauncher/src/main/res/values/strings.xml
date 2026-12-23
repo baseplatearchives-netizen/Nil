@@ -1800,6 +1800,55 @@
     <!-- Name of the Java management category on the settings screen and the title of its page -->
     <string name="settings_tab_java_manage">Java</string>
     <string name="settings_tab_performance">Performance</string>
+
+    <!-- Creator credit shown in the Nil Launcher About panel -->
+    <string name="nil_creator_credit">Created by Baseplated</string>
+    <!-- Heading of the Nil device and app performance dashboard -->
+    <string name="performance_center_title">NIL PERFORMANCE CENTER</string>
+    <!-- Intro text for the Nil device and app performance dashboard -->
+    <string name="performance_center_subtitle">A practical overview of device memory, launcher usage and apps you've used recently.</string>
+    <!-- Heading of the device-wide RAM card -->
+    <string name="performance_device_ram">Device RAM</string>
+    <!-- Device RAM usage summary; placeholders are used and total RAM -->
+    <string name="performance_ram_used">%1$s used of %2$s</string>
+    <!-- Amount of RAM available to Android -->
+    <string name="performance_ram_available">%s available</string>
+    <!-- Percentage of device RAM currently used -->
+    <string name="performance_ram_used_percent">%d%% used</string>
+    <!-- Heading of the Nil Launcher process memory card -->
+    <string name="performance_launcher_process">Launcher process</string>
+    <!-- Current heap usage for the launcher process -->
+    <string name="performance_launcher_heap">%1$s used / %2$s Java heap</string>
+    <!-- Explains that launcher heap is separate from the game process -->
+    <string name="performance_launcher_heap_note">This value belongs to Nil Launcher itself. Minecraft runs in a separate process, so this is not the game's RAM usage.</string>
+    <!-- Available internal storage on the launcher data volume -->
+    <string name="performance_storage_available">Internal storage available: %s</string>
+    <!-- Refreshes the memory readings and recent app list -->
+    <string name="performance_refresh">Refresh</string>
+    <!-- Opens Android Usage Access settings -->
+    <string name="performance_usage_access">Usage access</string>
+    <!-- Action to enable usage access and populate the recent apps list -->
+    <string name="performance_enable_app_list">Enable app list</string>
+    <!-- Heading of the recent app activity list -->
+    <string name="performance_recent_apps">Recently used apps</string>
+    <!-- Explains the limitations of Android app usage information -->
+    <string name="performance_recent_apps_note">These apps were used recently. This is an activity list, not a live list of background processes or per-app RAM consumption.</string>
+    <!-- Explains why usage access is needed for the recent app list -->
+    <string name="performance_usage_access_needed">Allow Usage access to show apps you've opened recently. Nil only uses this permission to read usage timestamps for this screen.</string>
+    <!-- Opens the Android Usage Access settings page -->
+    <string name="performance_open_usage_settings">Open Usage Access settings</string>
+    <!-- Empty state when no recent launcher app usage is available -->
+    <string name="performance_no_recent_apps">No recent app activity was returned by Android. Tap Refresh after using a few apps.</string>
+    <!-- Last foreground use time for an app in the recent app list -->
+    <string name="performance_last_used">Last used: %s</string>
+    <!-- Opens the Android App info page for an app -->
+    <string name="performance_manage_app">Manage</string>
+    <!-- Heading explaining why apps cannot be force-stopped directly -->
+    <string name="performance_force_stop_title">About stopping background apps</string>
+    <!-- Android 14 restriction on third-party apps stopping other processes -->
+    <string name="performance_force_stop_android14">Android 14 and newer prevents ordinary third-party apps from force-stopping other apps directly. Use Manage to open Android's own App info page, then choose Force stop when Android makes it available. Some system apps cannot be stopped.</string>
+    <!-- Explains Android's automatic cached-app memory management -->
+    <string name="performance_force_stop_note">Android manages cached apps automatically. Force-stopping apps repeatedly can make the phone work harder when they need to start again.</string>
     <!-- Title of the control layout management page in the launcher settings -->
     <string name="settings_tab_control_manage">Controls</string>
     <!-- Name of the About category on the settings screen and the title of its page -->
