@@ -30,6 +30,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -109,6 +112,8 @@ fun RendererSettingsScreen(
                 .padding(all = 12.dp),
             isVisible = isVisible
         ) {
+            NilRenderLabCard()
+
             AnimatedItem { ctx ->
                 SettingsCardColumn(
                     modifier = Modifier
@@ -413,6 +418,90 @@ fun RendererSettingsScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+
+@Composable
+private fun NilRenderLabCard() {
+    val rendererId = RendererSettings.renderer.state
+    val activeRendererName = remember(rendererId) {
+        Renderers.getRenderers()
+            .firstOrNull { it.getUniqueIdentifier() == rendererId }
+            ?.getRendererName() ?: "Select a graphics backend below"
+    }
+    val hasVulkan = checkVulkanSupport(LocalContext.current.packageManager)
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                "NIL / RENDER LAB",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Text(
+                "Tune Minecraft's graphics pipeline",
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Text(
+                "Active backend: $activeRendererName",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Text(
+                if (hasVulkan) "Vulkan capability detected on this Android device." else "Vulkan capability was not detected; OpenGL backends remain available.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.82f)
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilledTonalButton(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        RendererSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
+                        RendererSettings.resolutionRatio.save(70)
+                        RendererSettings.sustainedPerformance.save(false)
+                        RendererSettings.requestMaxRefreshRate.save(false)
+                        RendererSettings.vsyncInZink.save(true)
+                    }
+                ) { Text("Eco") }
+                FilledTonalButton(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        RendererSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
+                        RendererSettings.resolutionRatio.save(82)
+                        RendererSettings.sustainedPerformance.save(true)
+                        RendererSettings.requestMaxRefreshRate.save(true)
+                        RendererSettings.vsyncInZink.save(false)
+                    }
+                ) { Text("Smooth") }
+                FilledTonalButton(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        RendererSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
+                        RendererSettings.resolutionRatio.save(100)
+                        RendererSettings.sustainedPerformance.save(true)
+                        RendererSettings.requestMaxRefreshRate.save(true)
+                        RendererSettings.vsyncInZink.save(false)
+                    }
+                ) { Text("Sharp") }
+            }
+            Text(
+                "Presets adjust resolution and supported display hints only. They do not force an incompatible GPU driver; choose the backend that works best for your device.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
+            )
         }
     }
 }
