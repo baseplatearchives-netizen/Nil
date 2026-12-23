@@ -1,9 +1,11 @@
-name: Build VorKi APK
+name: Build Nil Launcher APK
 
 on:
   push:
     branches:
       - '**'
+    paths-ignore:
+      - 'nil-info/**'
   workflow_dispatch:
     inputs:
       arch:
