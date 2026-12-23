@@ -23,8 +23,6 @@ import android.app.ActivityManager
 import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Process
@@ -62,10 +60,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.setting.GameSettings
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
+import com.movtery.zalithlauncher.utils.platform.getMaxMemoryForSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
@@ -104,12 +104,12 @@ fun PerformanceCenterScreen(
         var usageAccess by remember { mutableStateOf(hasUsageAccess(context)) }
         var recentApps by remember { mutableStateOf(emptyList<RecentApp>()) }
         var refreshNonce by remember { mutableStateOf(0) }
-        var heapCopied by remember { mutableStateOf(false) }
+        var heapApplied by remember { mutableStateOf(false) }
         val totalRamMb = (memory.totalBytes / (1024L * 1024L)).toInt()
         val availableRamMb = (memory.availableBytes / (1024L * 1024L)).toInt()
         // Keep at least ~768 MB outside the Java heap for Android, native renderer allocations and the OS.
         val recommendedHeapMb = if (availableRamMb >= 1280) {
-            minOf((totalRamMb * 0.38).toInt(), availableRamMb - 768).coerceIn(512, 2048)
+            minOf((totalRamMb * 0.38).toInt(), availableRamMb - 768, getMaxMemoryForSettings(context)).coerceAtLeast(256)
         } else {
             null
         }
@@ -253,7 +253,7 @@ fun PerformanceCenterScreen(
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     Text(
-                        "This is a live estimate, not a forced setting. Keep memory free for Android and the renderer's native allocations; do not give Minecraft all device RAM.",
+                        "Current Minecraft heap cap: ${GameSettings.ramAllocation.state ?: "Automatic"} MB. Keep memory free for Android and native renderer allocations; never assign all device RAM to Java.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.82f)
                     )
@@ -261,14 +261,13 @@ fun PerformanceCenterScreen(
                         modifier = Modifier.fillMaxWidth(),
                         enabled = recommendedHeapMb != null,
                         onClick = {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(
-                                ClipData.newPlainText("Nil recommended Java heap", "-Xmx${recommendedHeapMb}M")
-                            )
-                            heapCopied = true
+                            recommendedHeapMb?.let { heap ->
+                                GameSettings.ramAllocation.save(heap)
+                                heapApplied = true
+                            }
                         }
                     ) {
-                        Text(if (heapCopied) "Copied -Xmx option" else "Copy recommended -Xmx")
+                        Text(if (heapApplied) "Applied to Minecraft settings" else "Apply recommended heap")
                     }
                 }
             }
