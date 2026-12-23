@@ -165,7 +165,7 @@ fun LauncherSettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "VORKI LAUNCHER",
+                            text = BuildKeys.LAUNCHER_NAME.uppercase(),
                             style = MaterialTheme.typography.titleMedium
                         )
                         Text(
