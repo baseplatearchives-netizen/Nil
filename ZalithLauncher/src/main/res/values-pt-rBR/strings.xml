@@ -1550,9 +1550,9 @@
     <string name="settings_renderer_sfpew_plugin_layer_title">Camada de compatibilidade SFPEW (plugins de renderização)</string>
     <string name="settings_renderer_sfpew_plugin_layer_summary">Adiciona SimpleFPEWrapper ao renderizador plugins sem suporte a pipeline de função fixa para renderização legado da OpenGL 1.x/2.1</string>
     <string name="generic_retry">Tentar novamente</string>
-    <string name="vorki_brand_subtitle">Seu hub de Minecraft Java</string>
-    <string name="vorki_unofficial_notice">Versão modificada não oficial</string>
-    <string name="vorki_about_description">Um launcher feito pela comunidade com base no Zalith Launcher 2.</string>
-    <string name="vorki_settings_description">Personalize sua experiência com Minecraft Java.</string>
-    <string name="vorki_upstream_author_text">Autor original do projeto Zalith Launcher 2, usado como base</string>
+    <string name="nil_brand_subtitle">Seu hub de Minecraft Java</string>
+    <string name="nil_brand_channel">Projeto independente • Canal oficial do Nil Launcher</string>
+    <string name="nil_about_description">Um launcher de Minecraft Java para Android mantido pela comunidade, com canal próprio de atualizações.</string>
+    <string name="nil_settings_description">Personalize sua experiência com Minecraft Java usando o Nil Launcher.</string>
+    <string name="nil_upstream_author_text">Autor original do projeto Zalith Launcher 2, reconhecido nos créditos junto das licenças e do código-fonte.</string>
 </resources>
