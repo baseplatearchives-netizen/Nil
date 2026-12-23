@@ -169,7 +169,7 @@ fun LauncherScreen(
         // The desktop replaces the old card dashboard and floating profile panel.
         // The parent's background renderer remains active, including user image/GIF wallpapers.
         com.movtery.zalithlauncher.ui.screens.content.home.NilDesktop(
-            onPlay = { onLaunchGame(null) },
+            onPlay = onLaunchGame,
             onInstances = toVersionManageScreen,
             onAccounts = toAccountManageScreen,
             onSettings = toSettingsScreen,
